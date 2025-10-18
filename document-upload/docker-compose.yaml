@@ -1,0 +1,14 @@
+services:
+  image_db:
+    container_name: image_db
+    image: mongo
+    ports:
+      - "27017:27017"
+    # volumes:
+    #   - blog_db:/data/db
+    # networks:
+    #   - blog_db_network
+    # environment:
+    #   - MONGO_INITDB_ROOT_USERNAME=ADMINISTRATIVE_USER
+    #   - MONGO_INITDB_ROOT_PASSWORD=u8dheoiadenan63483de
+    #   - MONGO_INITDB_DATABASE=blog
