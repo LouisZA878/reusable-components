@@ -3,17 +3,17 @@ const { GridFSBucket, ObjectId } = require("mongodb");
 const stream = require("stream");
 const multer = require("multer");
 
-async function uploadToGridFS(file, metadata) {
-  const collectionName = "uploads";
-
+async function uploadToGridFS(collection, file) {
   const conn = mongoose.connection;
   const bucket = new GridFSBucket(conn.db, {
-    bucketName: collectionName,
+    bucketName: collection,
   });
 
   const bufferStream = stream.Readable.from(file.buffer);
   const uploadStream = bucket.openUploadStream(file.originalname, {
-    metadata,
+    metadata: {
+      mimetype: file.mimetype,
+    },
   });
 
   return new Promise((resolve, reject) => {
