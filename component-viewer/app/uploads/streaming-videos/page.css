@@ -1,0 +1,61 @@
+.uploader {
+  border: 1px solid hsl(0, 0%, 50%);
+  height: 550px;
+  border-radius: 6px;
+  padding: 6px;
+  margin: 0 0 6px 0;
+}
+.video,
+video {
+  border-radius: 6px;
+  margin: 0 auto 6px auto;
+  display: block;
+}
+.video {
+  background-color: rgba(0, 0, 0, 0.26);
+  width: 550px;
+  height: 375px;
+}
+form {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+}
+h2 {
+  text-align: center;
+  height: 40px;
+  font-weight: 400;
+}
+label,
+button {
+  width: 175px;
+  height: 35px;
+  border: 1px solid hsl(0, 0%, 50%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 3px;
+  cursor: pointer;
+  background-color: white;
+}
+label:hover,
+button:hover {
+  background-color: rgba(128, 128, 128, 0.178);
+}
+label {
+  font-size: 0.8rem;
+}
+input {
+  display: none;
+}
+.skeleton,
+main > video {
+  width: 100%;
+  border-radius: 6px;
+}
+
+.skeleton {
+  background-color: rgba(77, 77, 77, 0.288);
+  height: 450px;
+}

@@ -1,0 +1,84 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  /* Dimensions */
+  --sidebar-padding: 6px;
+}
+
+body {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  grid-template-rows: 100lvh;
+  grid-template-areas: "aside content";
+}
+
+ul {
+  list-style-type: none;
+}
+
+.aside {
+  border-right: 1px solid hsl(0, 0%, 75%);
+  padding: var(--sidebar-padding);
+  grid-area: aside;
+}
+.aside > li {
+  transition: 0.2s;
+  padding: var(--sidebar-padding);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.aside > li.closed {
+  height: 40px;
+}
+.aside > li > ul > li {
+  transition: 0.2s ease-out;
+}
+.aside > li.closed li {
+  transform: translateX(100px);
+  opacity: 0;
+}
+.aside > li.show {
+  height: 150px;
+}
+.aside > li.show li {
+  transform: translateX(0);
+  opacity: 1;
+}
+.aside > li > button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 100%;
+  height: 30px;
+  cursor: pointer;
+  border: 1px solid black;
+  border-radius: 4px;
+}
+.aside > li > ul {
+  margin: 6px 0 0 0;
+}
+.aside > li > ul > li {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  height: 30px;
+  margin: 0 0 3px 0;
+  padding: 0 0 0 32px;
+}
+.aside > li > ul > li a {
+  transition: 0.4s;
+  text-decoration: none;
+  color: black;
+}
+
+main {
+  overflow-y: auto;
+  padding: 12px;
+  grid-area: content;
+}
